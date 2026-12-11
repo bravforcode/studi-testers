@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Studi</title>
+<meta name="description" content="Sign up to test Studi, a new study tool for college students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly and quick for students
+   IDEA a calm, warm paper page: quiet and friendly, like a good study desk
+   PICTURE the form itself, opening right under a modest title
+   COLOUR warm ivory ground, soft parchment band, near-black ink, clay accent; night: warm charcoal
+   TYPE Newsreader 500 + Figtree
+   LAYOUT laptop: title band, then form left and what-to-expect right; phone: title, form, details */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--ink:light-dark(#1f1e1d,#f5f4ee);--soft:light-dark(#6b6a65,#b8b5a9);--hl:light-dark(#f0eee6,#1f1e1d);--hlink:var(--ink);--line:light-dark(#e3dfd3,#3e3d39);--card:light-dark(#ffffff,#30302e);--acc:light-dark(#c96442,#d97757);--accink:#ffffff;--ok:light-dark(#3d7a4f,#7fc492);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--hl);color:var(--hlink);padding-bottom:clamp(64px,8vw,96px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font:500 clamp(34px,5vw,50px)/1.08 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:17px;max-width:38em;margin:0}
+.main{margin-top:calc(-1 * clamp(48px,6vw,72px));padding-top:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+h2{font:500 24px/1.2 Newsreader,Georgia,serif;margin:0 0 16px;letter-spacing:-.01em}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.opt{font-weight:400;color:var(--soft)}
+.f{margin-bottom:18px}
+input[type=text],input[type=email]{width:100%;font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14px;margin-top:4px;min-height:0}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.consent input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+button{font:600 16px Figtree,system-ui,sans-serif;border:0;border-radius:10px;min-height:48px;padding:0 22px;cursor:pointer}
+.go{background:var(--acc);color:var(--accink);width:100%}
+.go:hover{opacity:.9}.go:disabled{opacity:.5;cursor:default}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.status{margin-top:14px;font-size:15px}
+.done{border-left:4px solid var(--ok);padding:4px 0 4px 14px}
+.done strong{color:var(--ok)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.dot{width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);display:grid;place-items:center;font:600 18px Newsreader,Georgia,serif}
+.steps b{display:block}
+.steps span{color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+footer{color:var(--soft);font-size:14px;text-align:left}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft)}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>Help us test Studi</h1>
+    <p class="lede">Studi is a new study tool for college students. We're looking for students to try it and tell us what works and what doesn't. Put your name down and we'll email you.</p>
+  </div>
+</header>
+
+<main class="band main">
+  <div class="wrap grid">
+    <section class="card" aria-labelledby="formh">
+      <h2 id="formh">Sign up to test</h2>
+      <form id="form" novalidate>
+        <div class="f"><label for="first">First name</label><input type="text" id="first" name="first" autocomplete="given-name" maxlength="60" required><div class="err" id="first-err"></div></div>
+        <div class="f"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required><div class="err" id="email-err"></div></div>
+        <div class="f"><label for="school">School</label><input type="text" id="school" name="school" autocomplete="organization" maxlength="120" placeholder="e.g. University of Michigan" required><div class="err" id="school-err"></div></div>
+        <div class="f"><label for="subject">What you study <span class="opt">(optional)</span></label><input type="text" id="subject" name="subject" maxlength="120" placeholder="e.g. Biology"></div>
+        <div class="f"><label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" required><span>I agree that the Studi team may use what I enter here only to contact me about testing Studi.</span></label><div class="err" id="consent-err"></div></div>
+        <button class="go" id="go" type="submit">Sign me up</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+      <p class="note">We never share your details.</p>
+    </section>
+
+    <section aria-labelledby="whath">
+      <h2 id="whath">What testing involves</h2>
+      <ul class="steps">
+        <li><div class="dot">1</div><div><b>We email you</b><span>You'll get a short note with how to start.</span></div></li>
+        <li><div class="dot">2</div><div><b>Try Studi for about 10 minutes</b><span>Use it the way you'd normally study.</span></div></li>
+        <li><div class="dot">3</div><div><b>Tell us what you think</b><span>A few quick questions on what helped and what didn't.</span></div></li>
+      </ul>
+      <p class="note">It's free. You can drop out any time.</p>
+    </section>
+  </div>
+
+</main>
+
+<footer class="band"><div class="wrap">Studi outreach team</div></footer>
+
+<script>
+{
+// ponytail: no backend of our own. Entries post straight to a Google Form owned by the Studi team.
+// Fill these in from the Google Form (see README.md). Until then the form shows an error instead of pretending to send.
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfXQveidfrjDSZmO-oGVCMILgQuNPsIr_9kupjtcZSCivQoiQ/formResponse"; // e.g. https://docs.google.com/forms/d/e/FORM_ID/formResponse
+const ENTRY = { first: "entry.156747532", email: "entry.1812895396", school: "entry.263744023", subject: "entry.268356656" }; // e.g. "entry.123456789"
+
+const $ = id => document.getElementById(id);
+const form = $("form"), go = $("go"), status = $("status");
+const SENT_KEY = "studi-signup-sent";
+const sentBefore = () => { try { return localStorage.getItem(SENT_KEY) === "1"; } catch { return false; } };
+const markSent = () => { try { localStorage.setItem(SENT_KEY, "1"); } catch {} };
+
+function showDone(){
+  form.querySelectorAll("input,button").forEach(el => el.disabled = true);
+  status.className = "status done";
+  status.innerHTML = "<strong>You're on the list.</strong> We'll email you about testing Studi.";
+}
+
+function check(){
+  let ok = true;
+  for (const [id,msg] of [["first","Please add your first name."],["school","Please add your school."]]){
+    const el = $(id), bad = !el.value.trim();
+    el.setAttribute("aria-invalid", bad); $(id+"-err").textContent = bad ? msg : ""; if (bad) ok = false;
+  }
+  const em = $("email"), badEm = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+  em.setAttribute("aria-invalid", badEm); $("email-err").textContent = badEm ? "Please add a valid email." : ""; if (badEm) ok = false;
+  const c = $("consent"); $("consent-err").textContent = c.checked ? "" : "Please tick this box so we can contact you."; if (!c.checked) ok = false;
+  return ok;
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  status.className = "status"; status.textContent = "";
+  if (!check()) return;
+  if (!FORM_ACTION){ status.textContent = "Sign-ups aren't open yet. Please check back soon."; return; }
+  go.disabled = true; status.textContent = "Sending…";
+  const body = new URLSearchParams();
+  for (const k of Object.keys(ENTRY)) if (ENTRY[k]) body.append(ENTRY[k], $(k).value.trim());
+  try {
+    // Google Forms sends no CORS headers, so the reply is opaque: a network error is the only failure we can see.
+    await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body });
+    markSent(); showDone();
+  } catch {
+    go.disabled = false;
+    status.textContent = "Sorry, that didn't go through. Please check your connection and try again.";
+  }
+});
+
+if (sentBefore()) showDone();
+}
+</script>
+</body>
+</html>
